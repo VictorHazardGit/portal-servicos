@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+
+    <script>
+        window.base = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost" ?
+            "" :
+            "/portal-servicos";
+
+        const baseEl = document.createElement("base");
+        baseEl.href = window.base + "/";
+        document.head.appendChild(baseEl);
+    </script>
+
+    <script defer>
+        // 🔗 Carrega o conteúdo do head dinamicamente
+        fetch(`${window.base}/head-parts.html`)
+            .then(res => res.text())
+            .then(html => {
+                document.head.insertAdjacentHTML('beforeend', html);
+            })
+            .catch(err => console.error('Erro ao carregar head:', err));
+    </script>
+
+    <title>Portal</title>
+</head>
+
+<body>
+    <header class="cabecalho"></header>
+
+    <main>
+        <section class="categorias">
+            <div class="categorias__cabecalho">
+                <h2 class="categoria__cabecalho-titulo">Categorias</h2>
+            </div>
+            <div class="categoria__itens">
+                <div class="categorias__placeholder">
+                    <input type="search" class="banner__pesquisa banner__categoria"
+                        placeholder="Qual serviço você procura?">
+                </div>
+                <div class="categoria__container" id="categoria__container"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape"></footer>
+
+    <script type="module" src="./js/main.js"></script>
+</body>
+
+</html>
